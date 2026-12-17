@@ -1,173 +1,879 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Neal Willis - Data Analyst Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neal Willis — AI Engineer</title>
+  <meta name="description" content="Neal Willis — AI Engineer building LLM applications, RAG retrieval systems, voice agents, and evaluation harnesses. Explore live in-browser demos." />
+  <meta property="og:title" content="Neal Willis — AI Engineer" />
+  <meta property="og:description" content="AI Engineer building LLM apps, evals, retrieval systems, and voice agents. Try 3 live $0/month in-browser demos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nealwillis.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-family='system-ui,sans-serif' font-size='14' font-weight='700'%3ENW%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --badge-live-bg: #ecfdf5;
+      --badge-live-text: #047857;
+      --badge-live-border: #a7f3d0;
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --bg-subtle: #0f172a;
+        --surface: #111827;
+        --border: #1e293b;
+        --border-strong: #334155;
+        --text: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --accent-soft: rgba(59, 130, 246, 0.12);
+        --accent-border: rgba(96, 165, 250, 0.3);
+        --badge-live-bg: rgba(16, 185, 129, 0.12);
+        --badge-live-text: #34d399;
+        --badge-live-border: rgba(52, 211, 153, 0.28);
+        --tag-bg: #1e293b;
+        --tag-text: #cbd5e1;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
 
-				<!-- Intro -->
-					<div id="intro">
-						<h1>Neal Willis<br />
-						Portfolio</h1>
-						<p>I'm Neal, an aspiring Data Analyst with a passion for transforming raw data into actionable insights. 
-							With a strong foundation in statistical analysis and data visualization, I thrive on uncovering trends and patterns that drive informed decision-making.
-							My journey in data analysis has equipped me with skills in tools like Python, SQL, Excel, Tableau, and Power BI. I’m excited to share my projects that highlight my analytical capabilities and creative problem-solving.
-							Explore my work to see how I can help your organization harness the power of data!
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #0f172a;
+      --surface: #111827;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-border: rgba(96, 165, 250, 0.3);
+      --badge-live-bg: rgba(16, 185, 129, 0.12);
+      --badge-live-text: #34d399;
+      --badge-live-border: rgba(52, 211, 153, 0.28);
+      --tag-bg: #1e293b;
+      --tag-text: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
 
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">Neal Willis</a>
-					</header>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="index.html">Home</a></li>
-						</ul>
-						<ul class="icons">
-							<li><a href="https://www.linkedin.com/in/neal-willis/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-							<li><a href="https://github.com/nealwillis" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
-				<!-- Main -->
-					<div id="main">
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-						<!-- Featured Post -->
-							<article class="post featured">
-								<header class="major">
-									<h2><a href="https://midi-coral-17a.notion.site/Job-Layoffs-Exploratory-Data-Analysis-Project-123e2878237680a8b012f65b88b3f817?pvs=73">Exploratory Data Analyis of Job Market Layoffs<br />
-									</a></h2>
-									<p>In this project I used MySQL to explore and derive insights concerning job market layoffs from 2020-2023.</p>
-								</header>
-								<a href="https://midi-coral-17a.notion.site/Job-Layoffs-Exploratory-Data-Analysis-Project-123e2878237680a8b012f65b88b3f817?pvs=73" class="image main"><img src="images/layoffs.jpg" alt="" /></a>
-								<ul class="actions special">
-									<li><a href="https://midi-coral-17a.notion.site/Job-Layoffs-Exploratory-Data-Analysis-Project-123e2878237680a8b012f65b88b3f817?pvs=73" class="button large">View Project</a></li>
-								</ul>
-							</article>
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										<h2><a href="https://midi-coral-17a.notion.site/Accenture-North-America-Data-Analytics-and-Visualization-on-Forage-121e28782376806c949bc9ccacb85afb?pvs=4">Accenture Data Analysis, Visualization & Presentation
-										</a></h2>
-									</header>
-									<a href="https://midi-coral-17a.notion.site/Accenture-North-America-Data-Analytics-and-Visualization-on-Forage-121e28782376806c949bc9ccacb85afb?pvs=4" class="image fit"><img src="images/Accenture-Symbol.png" alt="" /></a>
-									<p>	I completed a simulation focused on advising a hypothetical social media client as a Data Analyst at Accenture. I cleaned, modelled and analyzed 7 datasets to uncover insights into content trends to inform strategic decisions. Finally I prepared a PowerPoint deck and video presentation to communicate key insights for the client and internal stakeholders.</p>
-									<ul class="actions special">
-										<li><a href="https://midi-coral-17a.notion.site/Accenture-North-America-Data-Analytics-and-Visualization-on-Forage-121e28782376806c949bc9ccacb85afb?pvs=4" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<h2><a href="https://midi-coral-17a.notion.site/Bike-Sales-Dashboard-in-Excel-127e28782376808dab5cd40d966e174f?pvs=4">Bike Sales Dashboard
-										</a></h2>
-									</header>
-									<a href="https://midi-coral-17a.notion.site/Bike-Sales-Dashboard-in-Excel-127e28782376808dab5cd40d966e174f?pvs=4" class="image fit"><img src="images/bikes.jpg" alt="" /></a>
-									<p>In this project, I created a comprehensive dashboard in Excel to analyze bike sales data, providing insights into sales performance, customer trends, and inventory management. Utilizing features such as pivot tables, charts, and conditional formatting, I developed dynamic visualizations that allow users to explore key metrics like sales by category, region, and time period.</p>
-									<ul class="actions special">
-										<li><a href="https://midi-coral-17a.notion.site/Bike-Sales-Dashboard-in-Excel-127e28782376808dab5cd40d966e174f?pvs=4" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<h2><a href="https://public.tableau.com/app/profile/neal.willis/vizzes">Tableau Projects
-										</a></h2>
-									</header>
-									<a href="https://public.tableau.com/app/profile/neal.willis/vizzes" class="image fit"><img src="images/tableau.png" alt="" /></a>
-									<p>Explore my interactive Tableau projects, where I harness data visualization techniques to uncover insights and tell compelling stories through data. Each project showcases my ability to analyze complex datasets, create dynamic dashboards, and communicate findings effectively.</p>
-									<ul class="actions special">
-										<li><a href="https://public.tableau.com/app/profile/neal.willis/vizzes" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<h2><a href="https://midi-coral-17a.notion.site/Data-Professional-Survey-Dashboard-128e2878237680359587ed6c5d16f843?pvs=73">Data Professional Survey Dashboard</a></h2>
-									</header>
-									<a href="https://midi-coral-17a.notion.site/Data-Professional-Survey-Dashboard-128e2878237680359587ed6c5d16f843?pvs=73" class="image fit"><img src="images/datafieldsurvey.jpg" alt="" /></a>
-									<p>I created an interactive dashboard in Power BI to analyze survey data from data professionals. This dashboard visualizes key insights into industry trends, skill gaps, and professional preferences. By leveraging Power BI's visualization tools, users can explore the data and gain valuable insights into the current landscape of the data profession.</p>
-									<ul class="actions special">
-										<li><a href="https://midi-coral-17a.notion.site/Data-Professional-Survey-Dashboard-128e2878237680359587ed6c5d16f843?pvs=73" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<h2><a href="https://midi-coral-17a.notion.site/Web-Scraping-Project-128e28782376805aba02c3463f892351?pvs=73">Web Scraping of Top U.S. Companies by Revenue
-										</a></h2>
-									</header>
-									<a href="https://midi-coral-17a.notion.site/Web-Scraping-Project-128e28782376805aba02c3463f892351?pvs=73" class="image fit"><img src="images/webscraping.jpg" alt="" /></a>
-									<p>								
-										In this project, I developed a Python script to scrape table data from a website listing the top U.S. companies by revenue. This automated process extracted and organized key information, enabling further analysis of industry performance and trends. The project demonstrates my ability to efficiently gather and manipulate data from web sources.</p>
-									<ul class="actions special">
-										<li><a href="https://midi-coral-17a.notion.site/Web-Scraping-Project-128e28782376805aba02c3463f892351?pvs=73" class="button">View Project</a></li>
-									</ul>
-								</article>
-								
-							
-						
-					</div>
+    a:hover {
+      color: var(--accent-hover);
+    }
 
-				<!-- Footer -->
-					<footer id="footer">
-						<section>
-							
-						</section>
-						<section class="split contact">
-							<section class="alt">
-								<h3>Location</h3>
-								<p>Fort Valley, GA 31030</p>
-							</section>
-							<section>
-								<h3>Phone</h3>
-								<p><a href="#">(832) 342-5533</a></p>
-							</section>
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">nealwillis0@gmail.com</a></p>
-							</section>
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="https://www.linkedin.com/in/neal-willis/" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-									<li><a href="https://github.com/nealwillis" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-									
-								</ul>
-							</section>
-						</section>
-					</footer>
-				
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; Neal Willis</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
-					</div>
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
 
-			</div>
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
 
-	</body>
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin: 0 0 24px;
+      max-width: 720px;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    :root[data-theme="dark"] .btn-primary {
+      color: #0b1120;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .btn-primary {
+        color: #0b1120;
+      }
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .section-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .badge-live {
+      background: var(--badge-live-bg);
+      color: var(--badge-live-text);
+      border-color: var(--badge-live-border);
+    }
+
+    .badge-live::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .card-kicker {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .card p {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Experience */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .exp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .exp-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .exp-summary {
+      margin: 0 0 10px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .exp-bullets {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .exp-bullets li + li {
+      margin-top: 6px;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .skill-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .skill-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .skill-box p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      background: var(--bg-subtle);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links .hide-mobile {
+        display: none;
+      }
+      .hero {
+        padding: 44px 0 36px;
+      }
+      section {
+        padding: 38px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">NW</span>
+        <span>Neal Willis</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demos">Live Demos</a>
+        <a href="#projects" class="hide-mobile">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">AI Engineer · Full-Stack LLM Systems</div>
+        <h1>Neal Willis</h1>
+        <p class="hero-sub">
+          AI Engineer building production LLM applications, RAG retrieval pipelines, real-time voice agents, and the evaluation harnesses that keep them reliable.
+          Recently at Treez working on Winston, a two-agent production analytics platform, where I reconciled client back-office sales data to uncover and resolve a ~$405K sync gap.
+        </p>
+        <div class="hero-meta">
+          <span>B.S. Computer Science, Fort Valley State University (2026 · 3.60 GPA)</span>
+          <span>Incoming Funded M.S. Data Science &amp; Analytics, GVSU (Fall 2027)</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demos">Explore Live Demos</a>
+          <a class="btn btn-secondary" href="https://github.com/nealwillis" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/neal-willis/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-secondary" href="mailto:nealwillis0@gmail.com">nealwillis0@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Live In-Browser Demos &amp; Flagship Work</h2>
+          <p class="section-note">Three $0/month client-side demos you can run immediately—no signup, no API key required—plus my voice AI test harness.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <h3>Sync Gap Reconciler</h3>
+              <span class="badge badge-live">Live · $0/mo Browser</span>
+            </div>
+            <p class="card-kicker">In-browser SQL reconciliation &amp; workflow cost-gap finder</p>
+            <p>
+              Runs real DuckDB-WASM SQL 100% client-side with an editable SQL panel. Audits a POS export against a back-office ledger to surface ~$431K in injected discrepancies across timezone cutoffs, missing voids, duplicates, and rounding drift, plus a 400-row workflow ROI preset, custom CSV drag-and-drop, row-level diffs, and CSV/Markdown audit export.
+            </p>
+            <div class="tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">React</span>
+              <span class="tag">DuckDB-WASM</span>
+              <span class="tag">SQL</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://sync-gap-reconciler.vercel.app" target="_blank" rel="noopener noreferrer">Open Live Demo</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/nealwillis/sync-gap-reconciler" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>LLM Eval Workbench</h3>
+              <span class="badge badge-live">Live · $0/mo Browser</span>
+            </div>
+            <p class="card-kicker">LLM-as-judge evaluation, cost/latency &amp; regression tracker</p>
+            <p>
+              Inspects multi-model, LLM-as-judge eval runs across simulated git commits: pass rate, latency, cost per 1K runs, commit-over-commit regression deltas, failure-mode taxonomy, and a side-by-side case diff inspector with judge rationale. Ships a runnable CLI eval gate and GitHub Actions workflow that fail a PR when pass rate drops below threshold.
+            </p>
+            <div class="tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">React</span>
+              <span class="tag">LLM-as-judge</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://llm-eval-workbench.vercel.app" target="_blank" rel="noopener noreferrer">Open Live Demo</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/nealwillis/llm-eval-workbench" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Browser RAG Inspector</h3>
+              <span class="badge badge-live">Live · $0/mo Browser</span>
+            </div>
+            <p class="card-kicker">Client-side hybrid RAG retrieval debugger</p>
+            <p>
+              Combines TypeScript BM25 with real in-browser Xenova/all-MiniLM-L6-v2 embeddings (Transformers.js in a Web Worker) fused by Reciprocal Rank Fusion. Tweak chunk size, overlap, and fusion weight to compare BM25, dense, and hybrid rankings side by side with rank-change badges, a visual chunk map, and latency breakdown.
+            </p>
+            <div class="tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">React</span>
+              <span class="tag">Transformers.js</span>
+              <span class="tag">Hybrid RAG</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://browser-rag-inspector.vercel.app" target="_blank" rel="noopener noreferrer">Open Live Demo</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/nealwillis/browser-rag-inspector" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Patient Voice Bot</h3>
+              <span class="badge">Voice AI Test Harness</span>
+            </div>
+            <p class="card-kicker">Automated adversarial caller for AI receptionists</p>
+            <p>
+              A voice bot (<code>pgai-patient-voice-bot</code>) that phones an AI receptionist and role-plays 14 patient personas to uncover conversation, tool-calling, and edge-case bugs, producing stereo recordings, timestamped transcripts, and a hand-reviewed bug report.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">LiveKit Agents</span>
+              <span class="tag">Deepgram</span>
+              <span class="tag">Claude</span>
+              <span class="tag">Cartesia</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/nealwillis/pgai-patient-voice-bot" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>More Projects</h2>
+          <p class="section-note">Full-stack LLM apps, voice agents, and end-to-end products.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-top">
+              <h3>JobPilot</h3>
+            </div>
+            <p class="card-kicker">Full-stack LLM resume-tailoring app</p>
+            <p>
+              Tailors resumes to job descriptions using a Postgres/pgvector RAG pipeline, Voyage embeddings, and agentic tool-calling on the Anthropic Claude API. Cut cost per tailored resume by 27% via call merging and model routing, with a batch eval harness scoring output quality.
+            </p>
+            <div class="tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Claude API</span>
+              <span class="tag">pgvector</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://jobpilot-beta-nine.vercel.app/" target="_blank" rel="noopener noreferrer">Open App</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/nealwillis/jobpilot" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>FrontDesk AI</h3>
+            </div>
+            <p class="card-kicker">AI voice receptionist &amp; operator console</p>
+            <p>
+              An AI voice agent that answers business calls and books appointments, paired with an operator console that logs every call's transcript, latency, and evaluation score.
+            </p>
+            <div class="tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">Python</span>
+              <span class="tag">Pipecat</span>
+              <span class="tag">Voice AI</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/nealwillis/frontdesk-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Willis Media Group</h3>
+            </div>
+            <p class="card-kicker">Productized video-editing portal</p>
+            <p>
+              Built end to end as a self-serve client portal for uploading footage, leaving timestamped feedback, tracking edit progress, and downloading finished videos.
+            </p>
+            <div class="tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Full-stack</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://willis-media-portal.vercel.app/" target="_blank" rel="noopener noreferrer">Open Portal</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <h2>Experience &amp; Skills</h2>
+          <p class="section-note">Production AI systems, applied ML research, and core engineering stack.</p>
+        </div>
+
+        <div class="exp-list">
+          <article class="exp-item">
+            <div class="exp-header">
+              <h3 class="exp-role">Treez — AI Engineer Intern</h3>
+              <span class="exp-meta">Remote · 2026</span>
+            </div>
+            <p class="exp-summary">Worked on Winston, a two-agent production AI analytics and agent platform for cannabis retail clients (skills, connectors, safe tool execution).</p>
+            <ul class="exp-bullets">
+              <li>Verified a prior gross-vs-net calculation fix, then reconciled a client's back-office sales data against Winston's reported figures and traced a consistent discrepancy to a ~6,265-transaction sync gap (~$405K gross) from an incremental-sync outage window; documented the missing transaction IDs, escalated with evidence to the ingestion owner, and verified the fix for the client.</li>
+              <li>Reworked the price-parity audit skill so users no longer enter every parameter—applying defaults from common client setups while displaying each calculation run.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-header">
+              <h3 class="exp-role">University of Texas at Austin, Jackson School of Geosciences — Research Trainee (RTX)</h3>
+              <span class="exp-meta">Austin, TX · 2025</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Trained clustering and classification models on geological and seismic datasets, classifying ~5,000 earthquake samples into depth classes and delivering weekly research reports.</li>
+              <li>Completed a nine-week paid residential undergraduate research program (~20 students per cohort), leading an independent project with Jackson School mentors.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-header">
+              <h3 class="exp-role">Fort Valley State University — B.S. Computer Science</h3>
+              <span class="exp-meta">Fort Valley, GA · 2026 · 3.60 GPA</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Valley Scholars award (2026). Built 5 interactive game-based learning scenarios for an IRB-approved criminal justice education study (Paws Path) with Dr. Ava Thorpe.</li>
+              <li>Admitted to M.S. in Artificial Intelligence (University of Alabama); incoming funded M.S. in Data Science &amp; Analytics at Grand Valley State University (Fall 2027).</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Agentic AI &amp; LLMs</h3>
+            <p>Multi-step agents, tool use, real-time voice agents (streaming STT/TTS, barge-in), RAG (pgvector, Voyage embeddings), LLM-as-judge evaluation, CI regression harnesses, prompt engineering.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Languages &amp; Frameworks</h3>
+            <p>TypeScript, JavaScript, Python (scikit-learn, Pandas, NumPy), React, Next.js, Node.js, SQL, Java.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Tools &amp; Platforms</h3>
+            <p>Anthropic Claude API, Vapi, Twilio, Deepgram, Cartesia, LiveKit Agents, PostgreSQL/pgvector, DuckDB-WASM, Docker, GitHub Actions, Fly.io, Vercel, Stripe.</p>
+          </div>
+          <div class="skill-box">
+            <h3>AI-Assisted Engineering &amp; Cloud</h3>
+            <p>Daily Claude Code &amp; Cursor workflows for scaffolding, refactoring, debugging, and test coverage while keeping architecture and correctness in-hand. Microsoft Azure Fundamentals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <p class="footer-copy">Neal Willis · AI Engineer</p>
+      <div class="footer-links">
+        <a href="mailto:nealwillis0@gmail.com">nealwillis0@gmail.com</a>
+        <a href="https://github.com/nealwillis" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/neal-willis/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      var root = document.documentElement;
+      var stored = null;
+      try { stored = localStorage.getItem("nw-theme"); } catch (e) {}
+      if (stored === "light" || stored === "dark") {
+        root.setAttribute("data-theme", stored);
+      }
+      function currentTheme() {
+        var explicit = root.getAttribute("data-theme");
+        if (explicit === "light" || explicit === "dark") return explicit;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function syncLabel() {
+        btn.textContent = currentTheme() === "dark" ? "Light" : "Dark";
+      }
+      syncLabel();
+      btn.addEventListener("click", function () {
+        var next = currentTheme() === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("nw-theme", next); } catch (e) {}
+        syncLabel();
+      });
+    })();
+  </script>
+</body>
 </html>
