@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creative Project — Neal Willis — OpenSesame AI Internship, Summer 2027</title>
+  <meta name="description" content="Creative Project — Neal Willis — OpenSesame AI Internship, Summer 2027" />
+  <meta property="og:title" content="Creative Project — Neal Willis — OpenSesame AI Internship, Summer 2027" />
+  <meta property="og:description" content="How OpenSesame fits into my career, what I bring, and something I've built with AI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nealwillis.github.io/creative-project/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-family='system-ui,sans-serif' font-size='14' font-weight='700'%3ENW%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --bg-subtle: #0f172a;
+        --surface: #111827;
+        --border: #1e293b;
+        --border-strong: #334155;
+        --text: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --accent-soft: rgba(59, 130, 246, 0.12);
+        --accent-border: rgba(96, 165, 250, 0.3);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #0f172a;
+      --surface: #111827;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-border: rgba(96, 165, 250, 0.3);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 56px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 18em;
+      font-size: clamp(1.7rem, 4.2vw, 2.45rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .article {
+      padding: 40px 0 56px;
+    }
+
+    .article-inner {
+      max-width: 760px;
+    }
+
+    .article section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .article section + section {
+      margin-top: 18px;
+    }
+
+    .article h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .article p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    .article p + p {
+      margin-top: 14px;
+    }
+
+    .article a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      background: var(--bg-subtle);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 820px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links .hide-mobile {
+        display: none;
+      }
+
+      .hero {
+        padding: 40px 0 28px;
+      }
+
+      .article {
+        padding: 28px 0 40px;
+      }
+
+      .article section {
+        padding: 18px 16px;
+      }
+
+      .article h2 {
+        font-size: 1.1rem;
+      }
+
+      .article p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">NW</span>
+        <span>Neal Willis</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../#projects" class="hide-mobile">Projects</a>
+        <a href="../#experience" class="hide-mobile">Experience</a>
+        <a href="../#contact">Contact</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Creative Project — Neal Willis — OpenSesame AI Internship, Summer 2027</h1>
+      </div>
+    </section>
+
+    <div class="article">
+      <div class="container article-inner">
+        <section>
+          <h2>How OpenSesame fits into my career</h2>
+          <p>I graduated with a B.S. in Computer Science from Fort Valley State University in December 2026 and have been admitted to the University of Alabama's M.S. in Artificial Intelligence. I want to keep building AI tools that people can use in their everyday work. OpenSesame's Workforce Reinvention team works with non-technical teams to automate repetitive tasks, which is a direct continuation of what I've been doing at Treez. The internship would let me learn how a larger remote team turns ideas into reliable internal tools.</p>
+        </section>
+
+        <section>
+          <h2>What I bring</h2>
+          <p>I start with the problem and follow it through to a checked result. At Treez, I found that a client's back-office sales data didn't match our analytics platform, traced the difference to about 6,265 missing transactions (roughly $405K gross), and confirmed the fix after further testing. I also reworked our price-parity audit skill: instead of making users enter every parameter, it applies defaults from the common client setup and shows each calculation. I use Claude Code and Cursor daily, and I still review the code and make the architecture and correctness decisions myself.</p>
+        </section>
+
+        <section>
+          <h2>Something I've built with AI</h2>
+          <p>I built and deployed JobPilot (<a href="https://jobpilot-beta-nine.vercel.app" target="_blank" rel="noopener noreferrer">https://jobpilot-beta-nine.vercel.app</a>; code: <a href="https://github.com/nealwillis/jobpilot" target="_blank" rel="noopener noreferrer">https://github.com/nealwillis/jobpilot</a>). Tailoring a resume to every job takes time, so JobPilot does it using a retrieval-augmented generation pipeline with Postgres/pgvector, Voyage embeddings, the Anthropic API, and agentic tool-calling. I cut the cost per tailored resume by 27% by merging model calls and routing subtasks to cheaper models.</p>
+          <p>I also built educational software for Fort Valley State University: five interactive game-based learning scenarios for an IRB-approved criminal justice education study. That project, together with JobPilot, makes me excited about AI that helps people learn and work while showing them how it reached an answer. At OpenSesame, I'd like to build automations that save teams time and make it easy for those teams to check and trust the results.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <p class="footer-copy">Neal Willis · AI Engineer</p>
+      <div class="footer-links">
+        <a href="mailto:nealwillis0@gmail.com">nealwillis0@gmail.com</a>
+        <a href="https://github.com/nealwillis" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/neal-willis/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      var root = document.documentElement;
+      var stored = null;
+      try { stored = localStorage.getItem("nw-theme"); } catch (e) {}
+      if (stored === "light" || stored === "dark") {
+        root.setAttribute("data-theme", stored);
+      }
+      function currentTheme() {
+        var explicit = root.getAttribute("data-theme");
+        if (explicit === "light" || explicit === "dark") return explicit;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function syncLabel() {
+        btn.textContent = currentTheme() === "dark" ? "Light" : "Dark";
+      }
+      syncLabel();
+      btn.addEventListener("click", function () {
+        var next = currentTheme() === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("nw-theme", next); } catch (e) {}
+        syncLabel();
+      });
+    })();
+  </script>
+</body>
+</html>
